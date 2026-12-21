@@ -531,6 +531,126 @@ header.site .crest{display:block;object-fit:contain;flex:0 0 auto}
 }
 </style>
 
+<style>
+/* ===== Legibility layer: larger, higher-contrast text on all 6 pages =====
+   Body/paragraph copy: 19px desktop, 18px mobile, line-height 1.75.
+   Nothing readable drops below 16px except compact header/hero labels. */
+:root{--ink:#0e1834;--muted:#2c3852;--fs:19px;--fs-lg:20px}
+body{font-size:var(--fs);line-height:1.75;font-weight:500;color:var(--ink)}
+p,li{font-size:var(--fs);line-height:1.75;overflow-wrap:break-word}
+p{margin-bottom:1.05em}
+p:last-child{margin-bottom:0}
+.sec-head{max-width:850px}
+.sec-head h2{font-size:clamp(1.95rem,4vw,2.7rem);line-height:1.2}
+.sec-head p{font-size:var(--fs-lg);color:var(--muted)}
+h3{font-size:1.32rem;line-height:1.3}
+.chip{font-size:.92rem;font-weight:800;padding:.42rem .95rem}
+.btn{font-size:1.1rem;min-height:56px;padding:.8rem 1.55rem;line-height:1.3}
+.topstrip{font-size:1.02rem;font-weight:600}
+.topstrip a{min-height:36px}
+nav.main a{font-size:1.06rem;font-weight:700;padding:.65rem .68rem;white-space:nowrap}
+nav.main .apply-btn{font-size:1.06rem;padding:.7rem 1.15rem;min-height:52px;white-space:nowrap}
+.drawer a{font-size:1.18rem;font-weight:700;min-height:60px;line-height:1.4}
+.drawer-logo b{font-size:1.02rem}
+.drawer-logo small{font-size:.8rem;letter-spacing:.08em;margin-top:.2rem}
+.brand-motto{font-size:.68rem;letter-spacing:.05em;color:#3c4a68;white-space:nowrap}
+/* Hero + page heroes: pure white copy, slightly deeper tint behind it */
+.slide::after{background:linear-gradient(180deg,rgba(13,26,66,.34) 0%,rgba(13,26,66,.46) 52%,rgba(8,20,52,.7) 100%)}
+.slide-copy p{font-size:1.28rem;line-height:1.65;color:#fff;font-weight:500;max-width:700px}
+.page-hero::after{background:rgba(13,26,66,.64)}
+.page-hero-copy p{font-size:var(--fs-lg);line-height:1.7;color:#fff;font-weight:500;max-width:740px}
+.admit-strip{font-size:1.12rem;font-weight:600;line-height:1.55}
+.admit-strip strong{font-size:clamp(1.2rem,2.6vw,1.5rem)}
+/* Cards, lists, infographics */
+.level-card p,.offer-card p,.step p,.value-card p,.facility p,.lde p,.prog p,
+.contact-card p,.form-intro,.faq details p,.check-list li{font-size:var(--fs);color:var(--muted);line-height:1.72}
+.level-tag{font-size:1.06rem;padding:.55rem 1.6rem}
+.offer-card{padding:1.7rem 1.35rem}
+.offer-card h3{font-size:1.24rem;line-height:1.32;margin-bottom:.55rem}
+.value-card,.step{padding:1.8rem 1.45rem}
+.check-list{gap:.9rem;margin-top:1.2rem}
+.check-list li{padding-left:2.15rem}
+.check-list li::before{top:.32em;width:26px;height:26px;font-size:.92rem}
+.stat b{font-size:2.55rem}
+.stat span{font-size:1.1rem;line-height:1.6;color:#fff;font-weight:500;display:block;margin-top:.45rem}
+.journey div{font-size:1.18rem;line-height:1.35;padding:1.45rem .7rem}
+.journey small{font-size:1.02rem;line-height:1.55;opacity:1;font-weight:600;margin-top:.45rem}
+.gallery figcaption{font-size:1.06rem;line-height:1.45;padding:.7rem .95rem}
+.faq summary{font-size:1.18rem;line-height:1.45;min-height:64px;padding:.55rem 0;gap:1rem}
+.faq details p{padding-bottom:1.35rem}
+.cta-band p{font-size:var(--fs-lg);line-height:1.72;color:#fff;font-weight:500;max-width:680px}
+.pin-label{font-size:1.08rem;line-height:1.6}
+.pin-label b{font-size:1.18rem}
+.social-row a{font-size:1.06rem;min-height:54px;padding:.7rem 1.25rem}
+.confirm{font-size:var(--fs);line-height:1.7}
+/* Forms */
+label{font-size:1.1rem;font-weight:700;line-height:1.45;color:var(--ink)}
+legend{font-size:1.18rem}
+input,select,textarea{font-size:1.12rem;line-height:1.55;min-height:58px;padding:.75rem .95rem;color:var(--ink);font-weight:500}
+textarea{min-height:130px}
+.field{gap:.45rem}
+/* Footer */
+footer.site{color:#eef2ff}
+footer.site h3{font-size:1.28rem}
+footer.site p,footer.site li{font-size:1.09rem;line-height:1.72;color:#eef2ff}
+footer.site a{font-size:1.09rem;color:#eef2ff;min-height:42px;line-height:1.55}
+.copyright{font-size:1.03rem;line-height:1.65;color:#fff}
+/* Chat widgets */
+.fab{font-size:1.06rem}
+.chat-head b{font-size:1.12rem}
+.chat-head small{font-size:.97rem;opacity:1;line-height:1.45}
+.bubble{font-size:1.09rem;line-height:1.65;color:#101a33;font-weight:500}
+.chips button{font-size:1rem;font-weight:700;min-height:46px;padding:.45rem .95rem;line-height:1.35}
+.chat-foot input{font-size:1.06rem;min-height:54px}
+.lightbox figcaption{font-size:1.25rem;line-height:1.45}
+/* Roomier grids so larger card text never feels cramped */
+@media(max-width:1180px){.g5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1180px) and (min-width:941px){
+ nav.main a{font-size:1rem;padding:.6rem .48rem}
+ nav.main .apply-btn{font-size:1rem;padding:.65rem .9rem}
+ .crest{width:62px;height:55px}
+ .brand-name{font-size:1.18rem}
+ .brand-motto{font-size:.6rem;letter-spacing:.03em}
+}
+@media(max-width:760px){.g5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+ :root{--fs:18px;--fs-lg:18.5px}
+ .g5{grid-template-columns:1fr}
+ .btn{font-size:1.08rem;min-height:56px;padding:.8rem 1.35rem}
+ .chip{font-size:.86rem}
+ .brand-name{font-size:1.03rem}
+ .brand-motto{font-size:.66rem;letter-spacing:.01em;color:#3c4a68;white-space:normal}
+ /* Hero: bigger paragraph, taller slide. Buttons sit in one full-width
+    row above the dots and floating chat circles, so neither label clips
+    and the chat buttons never cover them. */
+ .slides{height:clamp(565px,80svh,635px)}
+ .slide-copy{padding:1.5rem 1.1rem 12.9rem}
+ .slide-copy .chip{font-size:clamp(.72rem,3.4vw,.84rem);padding:.45rem .8rem;white-space:nowrap}
+ .slide-copy p{font-size:18.5px;line-height:1.65;max-width:calc(100% - 72px)}
+ .hero-ctas{left:50%;bottom:134px;max-width:calc(100% - 28px);width:max-content}
+ .slide-btns{gap:.5rem;flex-wrap:nowrap}
+ .slide-btns .btn{font-size:clamp(.88rem,4.25vw,1.04rem);min-height:56px;padding:.65rem .6rem;white-space:nowrap;flex:0 1 auto}
+ .dots{left:50%;bottom:20px}
+ .page-hero img{height:clamp(370px,52svh,460px)}
+ .page-hero-copy p{font-size:18.5px}
+ .admit-strip{font-size:1.06rem}
+ .offer-card,.value-card,.step{padding:1.65rem 1.35rem}
+ .faq summary{font-size:1.13rem}
+ label{font-size:1.08rem}
+ input,select,textarea{font-size:1.1rem}
+ footer.site p,footer.site li,footer.site a{font-size:1.06rem}
+ .copyright{font-size:1rem}
+ .bubble{font-size:1.06rem}
+ .chat-head small{font-size:.95rem}
+}
+@media(max-width:400px){
+ .brand-name{font-size:.95rem}
+ .brand-motto{font-size:.61rem}
+ .slide-btns .btn{padding:.62rem .45rem}
+ .hero-ctas{max-width:calc(100% - 22px)}
+}
+</style>
+
 <div class="topstrip"><div class="wrap">
   <span>🎓 Admission in Progress — 2026/2027 Academic Session</span>
   <a href="tel:+2348144896947">📞 08144896947</a>
@@ -792,7 +912,7 @@ header.site .crest{display:block;object-fit:contain;flex:0 0 auto}
           <div class="field full"><label for="bkMsg">Message (optional)</label><textarea id="bkMsg" name="message" placeholder="Anything you would like us to know…"></textarea></div>
         </div></fieldset>
         <button class="btn btn-green" type="submit" style="width:100%">Send Booking via WhatsApp 💬</button>
-        <p style="color:var(--muted);font-size:.88rem;text-align:center;margin-top:.7rem">Prefer to talk? <a href="tel:+2348144896947" style="font-weight:700;color:var(--green)">Call 08144896947</a></p>
+        <p style="color:var(--muted);text-align:center;margin-top:.7rem">Prefer to talk? <a href="tel:+2348144896947" style="font-weight:700;color:var(--green)">Call 08144896947</a></p>
         <div class="confirm" id="bookingConfirm" role="status"></div>
       </form>
     </div>
@@ -884,7 +1004,7 @@ header.site .crest{display:block;object-fit:contain;flex:0 0 auto}
           <div class="field full"><label for="ctMsg">Your message *</label><textarea id="ctMsg" required placeholder="How can we help you?"></textarea></div>
         </div>
         <button class="btn btn-green" type="submit" style="width:100%;margin-top:1.2rem">Send Message via WhatsApp 💬</button>
-        <p style="color:var(--muted);font-size:.88rem;text-align:center;margin-top:.7rem">Or call us directly: <a href="tel:+2348144896947" style="font-weight:700;color:var(--green)">08144896947</a></p>
+        <p style="color:var(--muted);text-align:center;margin-top:.7rem">Or call us directly: <a href="tel:+2348144896947" style="font-weight:700;color:var(--green)">08144896947</a></p>
         <div class="confirm" id="contactConfirm" role="status"></div>
       </form>
     </div>
